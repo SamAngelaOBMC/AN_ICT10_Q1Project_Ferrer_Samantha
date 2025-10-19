@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Imbue:opsz,wght@10..100,100..900&family=McLaren&family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
+    <title>Éclat Nocturne</title>
+    <style>
+        body {
+            background-image: url(fine-dining.jpg);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            font-family: "Imbue", serif;
+            background-attachment: fixed;
+            margin: 0;
+            height: 100vh;
+            padding-bottom: 50px;
+        }
+        .header {
+            background: linear-gradient(to right, #4f2220);
+            color: #d1c8a1;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 80px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border: 1px solid rgba(209, 200, 161, 0.4);
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+        .menu-card {
+            color: #d1c8a1;
+            border-radius: 15px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .table {
+            margin-bottom: 0;
+        }
+        th {
+            color: #d1c8a1;
+            font-size: 1.2rem;
+            padding: 15px !important;
+        }
+        td {
+            padding: 12px !important;
+        }
+        .price {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        .allergens {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        .allergen-badge {
+            margin-right: 5px;
+            background-color: #d1c8a1;
+        }
+        .restaurant-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #eff0eb;
+        }
+       .navbar-custom {
+            background-color: #4f2220;
+            font-size: 20px;
+            font-weight: 500;
+            color: #d1c8a1;
+            font-size: 20px;
+            font-weight: 500;
+            padding: 8px 14px;
+
+       }
+       .navbar-custom, .navbar-brand,
+       .navbar-custom, .nav-link {
+            color: #d1c8a1;
+            font-size: 26px;
+            font-weight: bold;
+            background-color: rgba(79, 34, 32, 0.9);
+       }
+       .navbar-custom, .navbar-link:hover {
+            color: darkgray;
+       }
+       #heading1 {
+            background: linear-gradient(to right, #4f2220, #6b2e2b);
+            color: #d1c8a1;
+            font-size: 29px;
+            text-align: center;
+            padding: 20px;
+            border-bottom: 3px solid #d1c8a1;
+            font-weight: bold;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+       }
+       .opening-hours {
+            font-family: "Imbue", serif;
+            font-size: 20px;
+            font-weight: bold;
+            color: #4f2220;
+            background-color: rgba(209, 200, 161, 0.8);
+            padding: 8px 16px;
+            border-radius: 6px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            margin-top: 20px;
+            text-align: center;
+       }
+       .dine-box {
+            background: linear-gradient(to right, #4f2220, #6b2e2b);
+            color: white;
+            font-family: "Imbue", serif;
+            font-size: 15px;
+            padding: 8px 25px;
+            border-radius: 6px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            display: flex;
+            text-align: center;
+            width: fit-content;
+            margin: 0 auto; 
+       }
+       .order {
+            width: 200px;
+            padding: 10px 15px;
+            border-radius: 50px;
+            background-color: #4f2220;
+            color: white;
+            border: 2px solid #d1c8a1;
+            cursor: pointer;
+            font-family: "Imbue", serif;
+            font-weight: bold;
+            font-size: 18px;
+            display: inline-flex;
+            justify-content: center;
+            margin: 5px auto 0 auto;
+            text-decoration: none;
+       }
+        .order:hover {
+            background-color: #66211e;
+            color: #d1c8a1;
+       } 
+    </style>
+</head>
+<body>
+ <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <i class="fas fa-moon me-2" style="color: #d1c8a1;"></i>
+            <a class="navbar-brand" href="index.html">ÉCLAT NOCTURNE</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                      <a class="nav-link" href="index.html">HOME</a>  
+                    </li>
+                     <li class="nav-item">
+                      <a class="nav-link" href="order.html">ORDER NOW</a>  
+                    </li>
+                     <li class="nav-item">
+                      <a class="nav-link" href="contact.html">CONTACT US</a>  
+                    </li>
+                </ul> 
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="header text-center">
+            <i class="fas fa-utensils restaurant-icon"></i>
+            <div id="name1" class="display-4 fw-bold"></div>
+            <div id="owner" class="fs-5 mt-2"></div>
+            <div id="since" class="fs-6"></div>
+        </div>
+       
+        <div class="menu-card">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th id="heading1" colspan="2"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="font-weight: bold;">
+                        <td>Product Name</td>
+                        <td>Price (₱)</td>
+                    </tr>
+                    <tr>
+                        <td id="prod1"></td>
+                        <td id="price1" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod2"></td>
+                        <td id="price2" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod3"></td>
+                        <td id="price3" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod4"></td>
+                        <td id="price4" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod5"></td>
+                        <td id="price5" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod6"></td>
+                        <td id="price6" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod7"></td>
+                        <td id="price7" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod8"></td>
+                        <td id="price8" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod9"></td>
+                        <td id="price9" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod10"></td>
+                        <td id="price10" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod11"></td>
+                        <td id="price11" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod12"></td>
+                        <td id="price12" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod13"></td>
+                        <td id="price13" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod14"></td>
+                        <td id="price14" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod15"></td>
+                        <td id="price15" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod16"></td>
+                        <td id="price16" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod17"></td>
+                        <td id="price17" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod18"></td>
+                        <td id="price18" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod19"></td>
+                        <td id="price19" class="price"></td>
+                    </tr>
+                    <tr>
+                        <td id="prod20"></td>
+                        <td id="price20" class="price"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="text-center mt-3">
+           <a href="order.html" class="order back-home-btn">
+           <i class="fas fa-shopping-cart me-2"></i> ORDER NOW
+           </a>
+        </div>
+
+        <div class="opening-hours">
+           <i class="fas fa-clock me-2"></i><br>
+           <span class="open-time">OPEN: 10:00 AM — 11:00 PM</span>
+        </div>
+       
+        <div class="dine-box text-center mt-4">
+           <span>Dine In and Takeout Available</span>
+        </div>
+   
+    <script type="py" src="main.py"></script>
+</body>
+</html>
+

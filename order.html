@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://pyscript.net/releases/2024.1.1/core.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Imbue:opsz,wght@10..100,100..900&family=McLaren&family=Unbounded:wght@200..900&display=swap" rel="stylesheet">
+    <title>Éclat Nocturne</title>
+    <style>
+        body {
+            background-image: url(fine-dining.jpg);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;
+            font-family: "Imbue", serif;
+            background-attachment: fixed;
+            margin: 0;
+            height: 100vh;
+            padding-bottom: 50px;
+        }
+        .order-container {
+            background: #fffbde;
+            border: 2px solid #4f2220;
+            width: 85%;
+            padding: 25px;
+            border-radius: 20px;
+            margin: 5% auto;
+        }
+        .order {
+            width: 150px;
+            padding: 10px;
+            border-radius: 7px;
+            background-color: #4f2220;
+            color: white;
+            border: 2px solid #d1c8a1;
+            cursor: pointer;
+            font-family: "Imbue", serif;
+            margin-top: 10px;
+            display: block;
+        }
+        .order:hover{
+            background-color: #66211e;
+        }
+        .textbox {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0; 
+            border: 2px solid #4f2220;
+            background-color: #d1c8a1;
+            border-radius: 10px;
+            font-size: 18px;
+            font-family: "Imbue", serif;
+            text-align: center;
+        }
+        .order-output {
+            background-color: #d1c8a1;
+            border: 2px solid #4f2220;
+            border-radius: 15px;
+            width: 85%;
+            padding: 15px;
+            margin: 20px auto;
+            font-size: 18px;
+            font-family: "Imbue", serif;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .order-output h3 {
+            text-align: center;
+            margin-top: 0;
+            font-family: "Imbue", serif;
+            color: #4f2220;
+        }
+        .OO{
+            background-color: white;
+            border: 2px solid #4f2220;
+            border-radius: 15px;
+            width: 800px;
+            height: 350px;
+            margin: 20px auto;
+            margin-bottom: 10px;
+            font-size: 25px;
+            font-family: "Imbue", serif;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .navbar-custom{
+            background-color: #4f2220;
+            font-size: 20px;
+            font-weight: 500;
+            color: #d1c8a1;
+            font-size: 20px;
+            font-weight: 500;
+            padding: 8px 14px;
+       }
+       .navbar-custom, .navbar-brand,
+       .navbar-custom, .nav-link{
+            color: #d1c8a1;
+            font-size: 26px;
+            font-weight: bold;
+            background-color: rgba(79, 34, 32, 0.9);
+       }
+       .navbar-custom, .navbar-link:hover{
+            color: darkgray;
+       }
+       .back-home-container {
+            text-align: center;
+            margin-top: 20px;
+       }
+       .back-home-btn {
+            display: inline-block;
+            width: 150px;
+            padding: 10px;
+            border-radius: 7px;
+            background-color: #4f2220;
+            color: #d1c8a1;
+            border: 2px solid #d1c8a1;
+            font-family: "Imbue", serif;
+            font-weight: bold;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+       }
+       .back-home-btn:hover {
+            background-color: #66211e;
+            color: white;
+       }
+       .back-home-btn i {
+            margin-right: 8px;
+       }
+       .menu-items input[type="checkbox"] {
+            transform: scale(1.5);
+            margin-right: 10px;
+            margin-bottom: 12px; 
+            vertical-align: middle;
+        }
+       .menu-items label {
+            font-size: 20px; 
+            display: block;
+        }
+       .menu-column {
+            float: left;
+            width: 45%;
+            margin-right: 5%;
+       }
+       .page-header {
+            text-align: center;
+            margin-top: 30px;
+            background: linear-gradient(to right, #4f2220, #6b2e2b);
+            color: #d1c8a1;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 40px auto 30px auto;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            width: 75%;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+       }
+       #show {
+            color: #4f2220;
+            font-weight: bold;
+            font-size: 30px;
+       }
+    </style>
+</head>
+<body>
+ <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <i class="fas fa-moon me-2" style="color: #d1c8a1;"></i>
+            <a class="navbar-brand" href="index.html">ÉCLAT NOCTURNE</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                      <a class="nav-link" href="index.html">HOME</a>  
+                    </li>
+                     <li class="nav-item">
+                      <a class="nav-link" href="order.html">ORDER NOW</a>  
+                    </li>
+                     <li class="nav-item">
+                      <a class="nav-link" href="contact.html">CONTACT US</a>  
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-header">
+    <h1>Food Ordering System</h1>
+</div>
+    
+    <div class="order-container">
+        <h3>Menu:</h3>
+        <div class="menu-items">
+           <div class="menu-column">
+               <input type="checkbox" id="item1" value="780"> Scallops with Citrus<br>
+               <input type="checkbox" id="item2" value="950"> Duck Liver Pâté<br>
+               <input type="checkbox" id="item3" value="620"> Beet Salad<br>
+               <input type="checkbox" id="item4" value="720"> Tuna Tartare<br>
+               <input type="checkbox" id="item5" value="680"> Burrata with Tomato<br>
+               <input type="checkbox" id="item6" value="720"> Lobster Bisque<br>
+               <input type="checkbox" id="item7" value="580"> Mushroom Broth<br>
+               <input type="checkbox" id="item8" value="550"> Pear & Arugula<br>
+               <input type="checkbox" id="item9" value="600"> French Onion Soup<br>
+               <input type="checkbox" id="item10" value="700"> Caesar Salad<br>
+           </div>
+           <div class="menu-column">
+               <input type="checkbox" id="item11" value="1500"> Wagyu Steak<br>
+               <input type="checkbox" id="item12" value="1200"> Duck with Orange<br>
+               <input type="checkbox" id="item13" value="1300"> Sea Bass with Miso<br>
+               <input type="checkbox" id="item14" value="1100"> Truffle Risotto<br>
+               <input type="checkbox" id="item15" value="1600"> Lamb Chops with Rosemary<br>
+               <input type="checkbox" id="item16" value="500"> Crème Brûlée Trio<br>
+               <input type="checkbox" id="item17" value="550"> Chocolate Soufflé<br>
+               <input type="checkbox" id="item18" value="480"> Lemon Panna Cotta<br>
+               <input type="checkbox" id="item19" value="520"> Tiramisu<br>
+               <input type="checkbox" id="item20" value="600"> Mango Pavlova<br>
+           </div>
+        </div>
+
+        <h3>Customer Details:</h3>
+        <input type="text" id="customer" class="textbox" placeholder="Customer Name"><br>
+        <input type="text" id="address" class="textbox" placeholder="Address"><br>
+        <input type="text" id="contact_number" class="textbox" placeholder="Contact Number"><br>
+
+        <button type="submit" py-click="create_order" class="order">Create Order</button>
+    </div>
+
+          <div id="orderSummary" class="order-output">
+           <h3>Order Summary</h3>
+            <div class="OO">
+              <div id="order_output1"></div>
+              <div id="order_output2"></div>
+              <div id="order_output3"></div>
+              <div id="show"></div>
+            </div>
+          </div>
+
+          <div class="back-home-container">
+             <a href="index.html" class="back-home-btn">
+             <i class="fas fa-arrow-left"></i> Back to Home
+             </a>
+          </div>
+
+    <script type="py" src="order.py"></script>
+</body>
+</html>
